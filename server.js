@@ -691,7 +691,7 @@ async function forwardTributeToTarot(
 
             ...(signature
               ? {
-                  "x-tribute-signature":
+                  "trbt-signature":
                     signature
                 }
               : {})
