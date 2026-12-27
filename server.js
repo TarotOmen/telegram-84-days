@@ -1,6 +1,7 @@
 import express from "express";
 import crypto from "crypto";
 import pg from "pg";
+import { createNewYearForwarder } from "./tribute-new-year.js";
 
 const { Pool } = pg;
 const app = express();
@@ -2230,6 +2231,10 @@ app.post(
 /* =========================
    TRIBUTE WEBHOOK
 ========================= */
+
+// Route this product before the existing Tribute handler acknowledges the event.
+const forwardNewYear = createNewYearForwarder({ apiKey: TRIBUTE_API_KEY });
+app.post(["/tribute-webhook", "/tribute/webhook"], requireValidTributeSignature, forwardNewYear);
 
 app.post(
   "/tribute-webhook",
